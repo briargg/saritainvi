@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarita ❤️ Invitación Oficial</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<style>
+body{margin:0;font-family:Poppins,sans-serif;background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff}
+.wrap{max-width:1000px;margin:auto;padding:20px}
+.card{background:#111827;border-radius:24px;padding:30px;text-align:center;margin-top:20px}
+.cat{width:280px;max-width:100%;border-radius:20px}
+.btn{padding:14px 28px;border:none;border-radius:40px;margin:8px;font-weight:700;cursor:pointer}
+.y{background:#22c55e;color:#fff}.n{background:#ef4444;color:#fff}
+.hidden{display:none}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.opt{background:#1f2937;padding:20px;border-radius:18px;cursor:pointer}
+.trade{border:2px solid gold;box-shadow:0 0 20px rgba(255,215,0,.4)}
+.gallery img{width:31%;margin:1%;border-radius:12px}
+.vip{background:linear-gradient(135deg,#f7e7a8,#d4af37,#fff);color:#222}
+a.reserve{display:inline-block;background:#111;color:#fff;padding:16px 26px;border-radius:30px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="home" class="card">
+<img class="cat" src="https://cataas.com/cat">
+<h1>Sarita ❤️</h1>
+<p>Existe una propuesta que los expertos felinos consideran muy difícil de rechazar: una cena agradable, charla interesante y una noche memorable.</p>
+<button class="btn y" onclick="aceptar()">😺 Acepto</button>
+<button class="btn n" onclick="rechazar()">🙀 No acepto</button>
+</div>
+
+<div id="no" class="card hidden">
+<img class="cat" src="https://cataas.com/cat/says/Nooooo">
+<h2>El Consejo Supremo de Gatitos protesta.</h2>
+<p>"Rechazar una cena es legal, pero los gatitos consideran que estás desaprovechando una excelente historia."</p>
+</div>
+
+<div id="choices" class="card hidden">
+<img class="cat" src="https://cataas.com/cat/says/Excelente">
+<h2>¡Gran decisión!</h2>
+<div class="options">
+<div class="opt" onclick="pick('a')"><h3>💎 Aramburu</h3><p>Alta cocina y lujo.</p></div>
+<div class="opt" onclick="pick('p')"><h3>💵 El Preferido</h3><p>Clásico porteño.</p></div>
+<div class="opt trade" onclick="pick('t')"><h3>🌇 Trade Sky Bar</h3><p>Terraza, tragos y vista.</p></div>
+</div>
+<div id="result"></div>
+</div>
+
+<div id="vip" class="card vip hidden">
+<h1>🏛️ Reserva Oficial</h1>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800">
+<img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800">
+<img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800">
+</div>
+<h2>Sarita & Brian</h2>
+<p>La Comisión Internacional de Gatitos Románticos ha aprobado esta salida como Evento Nivel Épico.</p>
+<img class="cat" src="https://cataas.com/cat/says/Mision+Cumplida">
+<p><b>Código VIP:</b> SARITA-2026</p>
+<p>✔ Aprobado por Brian<br>✔ Aprobado por los Gatitos<br>⏳ Pendiente de Sarita</p>
+<a class="reserve" href="http://www.tradeskybar.com/reservas.php?l=es" target="_blank">🌇 Confirmar Reserva Oficial</a>
+</div>
+
+</div>
+<script>
+function aceptar(){home.classList.add('hidden');choices.classList.remove('hidden');}
+function rechazar(){home.classList.add('hidden');document.getElementById('no').classList.remove('hidden');}
+function pick(x){
+let r=document.getElementById('result');
+if(x==='a') r.innerHTML='<img class="cat" src="https://cataas.com/cat/says/Lujo"><p>😺 El gatito financiero aprueba. Pero el gatito romántico sigue mirando la terraza...</p>';
+if(x==='p') r.innerHTML='<img class="cat" src="https://cataas.com/cat/says/Riquisimo"><p>😸 Gran elección. Sin embargo, los expertos felinos detectan una ventaja panorámica en los rooftops.</p>';
+if(x==='t'){
+confetti({particleCount:250,spread:180});
+setTimeout(()=>{choices.classList.add('hidden');vip.classList.remove('hidden');window.scrollTo(0,0);},1200);
+}
+}
+</script>
+</body>
+</html>
